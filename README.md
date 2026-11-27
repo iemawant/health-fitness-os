@@ -1,138 +1,220 @@
-# Health & Fitness OS
+<!-- عنوان و معرفی -->
+<div dir="rtl" align="right">
+
+<h1 align="center">🏋️ Health & Fitness OS</h1>
+
+<h3 align="center">سیستم هوشمند مدیریت تغذیه، تمرین و پایش سلامت</h3>
 
 <p align="center">
-  <strong>A personal operating system for sustainable health, nutrition, and fitness progress.</strong>
-  <br />
-  Built around recurring 15-day cycles, lightweight automation, and evidence-informed planning.
+  <strong>از برنامه‌ریزی تا اجرا، از ثبت داده تا تحلیل و پیشرفت؛ همه‌چیز در یک چرخه منظم و قابل اندازه‌گیری.</strong>
 </p>
 
 <p align="center">
-  <a href="docs/PROJECT_OVERVIEW.md">Project Overview</a> ·
-  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
-  <a href="docs/DATABASE_SCHEMA.md">Database Schema</a> ·
-  <a href="docs/DEVELOPMENT_PLAN.md">Development Plan</a> ·
-  <a href="CHANGELOG.md">Changelog</a>
+  <a href="https://github.com/iemawant/health-fitness-os">
+    <img src="https://img.shields.io/badge/Project-Health%20%26%20Fitness%20OS-6C63FF?style=for-the-badge&logo=github&logoColor=white" alt="Health & Fitness OS">
+  </a>
+  <img src="https://img.shields.io/badge/Cycle-15%20Days-00A884?style=for-the-badge" alt="15 day cycles">
+  <img src="https://img.shields.io/badge/Cost-Free%20First-16A34A?style=for-the-badge&logo=googlecloud&logoColor=white" alt="Free first">
+  <img src="https://img.shields.io/badge/Status-Planning%20%26%20Foundation-F59E0B?style=for-the-badge" alt="Project status">
 </p>
+
+<p align="center">
+  <a href="docs/PROJECT_OVERVIEW.md">📌 معرفی پروژه</a>
+  &nbsp; • &nbsp;
+  <a href="docs/ARCHITECTURE.md">🏗 معماری سیستم</a>
+  &nbsp; • &nbsp;
+  <a href="docs/DATABASE_SCHEMA.md">🗄 ساختار داده‌ها</a>
+  &nbsp; • &nbsp;
+  <a href="docs/DEVELOPMENT_PLAN.md">🧭 نقشه راه توسعه</a>
+  &nbsp; • &nbsp;
+  <a href="CHANGELOG.md">📝 تاریخچه تغییرات</a>
+</p>
+
+</div>
 
 ---
 
-## What is Health & Fitness OS?
+<div dir="rtl" align="right">
 
-Health & Fitness OS is a personal health and fitness management system designed to turn day-to-day habits into measurable, long-term progress.
+## 🌱 درباره پروژه
 
-Instead of treating nutrition and exercise as isolated plans, the system follows a continuous improvement loop:
+**Health & Fitness OS** یک سیستم شخصی برای مدیریت یکپارچه تغذیه، تمرین و پایش سلامت است؛ سیستمی که کمک می‌کند تصمیم‌های روزمره به داده‌های قابل اندازه‌گیری تبدیل شوند و مسیر پیشرفت، به‌صورت منظم بررسی و اصلاح شود.
 
-**Plan → Execute → Track → Review → Improve**
+این پروژه صرفاً یک برنامه رژیم یا اپلیکیشن ثبت وزن نیست. هدف، ساخت یک چرخه هوشمند و پیوسته است که برنامه‌ریزی، اجرای روزانه، ثبت گزارش‌ها و تحلیل دوره‌ای را به هم متصل می‌کند.
 
-The system brings together a Telegram bot for daily interaction, Google Sheets for structured records, Google Apps Script for automation, Google Calendar for scheduling, and a dedicated ChatGPT project for periodic analysis and plan preparation.
+### 🔄 چرخه اصلی سیستم
 
-> **Project stage:** Foundation and technical validation. The repository currently contains project documentation and structure; the application modules are not yet implemented.
+</div>
 
-## Core Workflow
+<p align="center">
+  <img src="https://img.shields.io/badge/01-برنامه‌ریزی-6366F1?style=for-the-badge" alt="برنامه‌ریزی">
+  <img src="https://img.shields.io/badge/02-اجرا-0EA5E9?style=for-the-badge" alt="اجرا">
+  <img src="https://img.shields.io/badge/03-ثبت_داده-14B8A6?style=for-the-badge" alt="ثبت داده">
+  <img src="https://img.shields.io/badge/04-تحلیل-F59E0B?style=for-the-badge" alt="تحلیل">
+  <img src="https://img.shields.io/badge/05-بهبود-8B5CF6?style=for-the-badge" alt="بهبود">
+</p>
 
-The system is organized into recurring **15-day cycles**.
+<div dir="rtl" align="right">
 
-1. **Prepare a plan** — Create a personalized nutrition and workout plan for the next cycle.
-2. **Import the plan** — Validate and load the plan into the system.
-3. **Follow daily guidance** — Receive meal, workout, and reminder messages through Telegram.
-4. **Record progress** — Submit lightweight check-ins and track relevant health and activity metrics.
-5. **Review the cycle** — Close the cycle and export its data as an Excel report.
-6. **Improve the next cycle** — Analyze the report and historical progress in the dedicated ChatGPT project, then prepare the next plan.
+## 🗓️ مدل اجرایی: دوره‌های ۱۵ روزه
 
-ChatGPT is an external analysis and planning layer. It is **not** part of the live application backend, and AI-generated plans are reviewed before being imported.
+سیستم بر اساس دوره‌های متوالی **۱۵ روزه** طراحی می‌شود؛ یعنی در هر ماه دو دوره و در یک سال، در حالت اجرای کامل، ۲۴ دوره خواهیم داشت.
 
-## Main Components
+هر دوره با یک برنامه مشخص آغاز می‌شود و در طول آن اطلاعات روزانه جمع‌آوری خواهد شد. در پایان دوره، گزارش خروجی در قالب Excel تهیه می‌شود تا در پروژه اختصاصی ChatGPT تحلیل شود و برنامه دوره بعد بر اساس سوابق و داده‌های واقعی آماده گردد.
 
-| Component | Purpose | Planned technology |
+| مرحله | شرح فعالیت |
+|:---:|---|
+| ۱ | 🧠 طراحی برنامه تغذیه و تمرین برای دوره جدید |
+| ۲ | 📥 ورود برنامه به پنل مدیریت و اعمال آن در سیستم |
+| ۳ | 🤖 دریافت برنامه روزانه و یادآوری‌ها از ربات تلگرام |
+| ۴ | 📊 ثبت گزارش‌های کوتاه روزانه و پایش شاخص‌ها |
+| ۵ | 📤 بستن دوره و دریافت فایل Excel |
+| ۶ | 🔍 تحلیل روند و طراحی برنامه ۱۵ روز بعد |
+
+**نکته:** هوش مصنوعی نقش تحلیل‌گر و طراح برنامه را دارد؛ اجرای روزانه سیستم به ربات و زیرساخت آن سپرده می‌شود. برنامه پیشنهادی پیش از اعمال در دوره جدید قابل بررسی و اصلاح است.
+
+## 🧩 اجزای اصلی سیستم
+
+| بخش | مسئولیت | فناوری پیشنهادی |
 |---|---|---|
-| Daily interface | Plans, check-ins, and reminders | Telegram Bot |
-| Management interface | Cycle management, progress, plan import, and reports | Telegram Mini App |
-| Application backend | Webhook handling, business logic, automation, and integrations | Google Apps Script |
-| Data storage | Profile, plans, logs, measurements, and system records | Google Sheets |
-| Scheduling | Workout and reminder events | Google Calendar |
-| Analysis and planning | Review cycle reports and prepare the next plan | Dedicated ChatGPT Project |
-| Source control | Documentation and application source | GitHub |
+| 🤖 رابط روزانه | برنامه روز، چک‌این، ثبت سریع و یادآوری | Telegram Bot |
+| 📱 پنل مدیریت | مدیریت دوره‌ها، برنامه‌ها، نمودارها و گزارش‌ها | Telegram Mini App |
+| ⚙️ موتور اجرایی | پردازش درخواست‌ها، منطق سیستم و اتوماسیون | Google Apps Script |
+| 📚 ذخیره‌سازی داده | پروفایل، برنامه‌ها، گزارش‌ها و اندازه‌گیری‌ها | Google Sheets |
+| 📅 زمان‌بندی | رویدادهای تمرین و یادآوری‌ها | Google Calendar |
+| 🧠 تحلیل دوره‌ای | بررسی فایل Excel و طراحی برنامه بعدی | ChatGPT Project |
+| 🧑‍💻 مدیریت کد | نگهداری مستندات و کد منبع | GitHub |
 
-The proposed Mini App hosting approach is Google Apps Script HTML Service. Its compatibility with Telegram WebView, Telegram initData validation, and required client-side functionality must be proven before it is treated as final.
+### 🏗️ نمای ساده معماری
 
-## Design Principles
+</div>
 
-- **Sustainable by design:** Keep daily interactions short and practical.
-- **Low operating cost:** Prefer free or near-zero-cost services.
-- **Access-aware:** Evaluate service availability and connectivity constraints relevant to Iran.
-- **Privacy first:** Keep personal health records and credentials out of the public repository.
-- **Simple architecture:** Avoid unnecessary infrastructure and premature complexity.
-- **Reliable records:** Preserve historical cycle data and validate imports before activation.
-- **Evidence-informed planning:** Use sound health, nutrition, and exercise principles.
+```text
+                 ┌──────────────────────────┐
+                 │       ChatGPT Project    │
+                 │ تحلیل دوره و طراحی برنامه │
+                 └────────────┬─────────────┘
+                              │
+                       فایل Excel خروجی
+                              │
+                              ▼
+┌──────────────────┐   ┌──────────────────────┐
+│ Telegram Mini App│◄─►│  Google Apps Script  │
+│   پنل مدیریت     │   │  منطق و اتوماسیون    │
+└──────────────────┘   └──────────┬───────────┘
+                                  │
+                       ┌──────────┴──────────┐
+                       ▼                     ▼
+               ┌──────────────┐      ┌──────────────┐
+               │ Google Sheets│      │Google Calendar│
+               │  داده‌ها     │      │  یادآوری‌ها   │
+               └──────┬───────┘      └──────────────┘
+                      │
+                      ▼
+               ┌──────────────┐
+               │ Telegram Bot │
+               │ تعامل روزانه │
+               └──────────────┘
+```
 
-## Repository Structure
+<div dir="rtl" align="right">
+
+> ⚠️ **نکته معماری:** استفاده از Google Apps Script HTML Service برای میزبانی پنل، گزینه پیشنهادی اولیه است. سازگاری آن با Telegram WebView، اعتبارسنجی امن `initData` و نیازهای واقعی Mini App باید در مرحله نمونه‌سازی آزمایش شود؛ بنابراین هنوز نباید آن را راهکار نهایی و تأییدشده دانست.
+
+## 🎯 اصول طراحی
+
+- 🟢 **پایداری در اولویت:** برنامه باید با زندگی واقعی سازگار باشد، نه اینکه اجرای آن به فشار و پیگیری فرسایشی نیاز داشته باشد.
+- 💸 **هزینه نزدیک به صفر:** اولویت با سرویس‌های رایگان و قابل استفاده در محدودیت‌های دسترسی ایران است.
+- 🔐 **حریم خصوصی:** اطلاعات سلامت و داده‌های شخصی نباید وارد مخزن عمومی شوند.
+- 🧱 **سادگی فنی:** معماری تا جای ممکن سبک باشد و به سرور یا زیرساخت غیرضروری وابسته نشود.
+- 📈 **تصمیم‌گیری داده‌محور:** تغییر برنامه بر اساس گزارش‌های واقعی دوره‌ها انجام شود.
+- 🧪 **توسعه مرحله‌ای:** هر قابلیت پس از پیاده‌سازی و تست، وارد چرخه اصلی شود.
+- 🩺 **رویکرد علمی و ایمن:** توصیه‌های تغذیه و تمرین باید مبتنی بر اصول معتبر و متناسب با شرایط فرد باشند.
+
+## 📂 ساختار مخزن
+
+</div>
 
 ```text
 health-fitness-os/
+│
 ├── README.md
 ├── CHANGELOG.md
 ├── .gitignore
+│
 ├── docs/
 │   ├── PROJECT_OVERVIEW.md
 │   ├── ARCHITECTURE.md
 │   ├── DATABASE_SCHEMA.md
 │   └── DEVELOPMENT_PLAN.md
-├── apps-script/       # Planned Apps Script source modules
-├── webapp/            # Planned Mini App interface
-├── database/          # Database-related assets and schema resources
-├── tests/             # Test plans and test cases
-└── reports/           # Report templates and non-sensitive examples
+│
+├── apps-script/       # کدهای Google Apps Script
+├── webapp/            # رابط کاربری پنل و Mini App
+├── database/          # منابع و مستندات ساختار داده
+├── tests/             # سناریوها و تست‌های سیستم
+└── reports/           # قالب گزارش‌ها و نمونه‌های غیرحساس
 ```
 
-Directories may contain only a placeholder until implementation begins. The live Google Sheet and Apps Script project are maintained separately; their private identifiers and personal data must not be committed here.
+<div dir="rtl" align="right">
 
-## Documentation
+پوشه‌هایی که هنوز توسعه آن‌ها آغاز نشده، ممکن است فعلاً فقط فایل نگهدارنده مسیر داشته باشند. فایل Google Sheets و پروژه اجرایی Apps Script به‌صورت جداگانه در حساب Google نگهداری می‌شوند؛ شناسه‌ها و داده‌های خصوصی آن‌ها نباید در این مخزن عمومی قرار بگیرند.
 
-| Document | Description |
+## 📚 مستندات پروژه
+
+| سند | توضیح |
 |---|---|
-| [Project Overview](docs/PROJECT_OVERVIEW.md) | Vision, goals, operating model, scope, and project principles |
-| [System Architecture](docs/ARCHITECTURE.md) | Components, integrations, data flows, security, and technical decisions |
-| [Database Schema](docs/DATABASE_SCHEMA.md) | Initial worksheet model, fields, relationships, and known limitations |
-| [Development Plan](docs/DEVELOPMENT_PLAN.md) | MVP scope, implementation phases, testing, and completion criteria |
-| [Changelog](CHANGELOG.md) | Project milestones and notable changes |
+| [📌 معرفی پروژه](docs/PROJECT_OVERVIEW.md) | اهداف، محدوده، چشم‌انداز و اصول پروژه |
+| [🏗 معماری سیستم](docs/ARCHITECTURE.md) | اجزا، ارتباطات، جریان داده و تصمیم‌های فنی |
+| [🗄 ساختار دیتابیس](docs/DATABASE_SCHEMA.md) | تب‌ها، ستون‌ها و مدل اولیه داده‌ها |
+| [🧭 برنامه توسعه](docs/DEVELOPMENT_PLAN.md) | فازهای پیاده‌سازی، اولویت‌ها و معیارهای تکمیل |
+| [📝 تاریخچه تغییرات](CHANGELOG.md) | ثبت تغییرات و پیشرفت‌های مهم پروژه |
 
-The database schema is provisional and must be reconciled with the actual Google Sheets worksheets before production implementation.
+> ساختار دیتابیس مستندشده، طرح اولیه است و پیش از استفاده عملیاتی باید با Google Sheets واقعی تطبیق داده و اعتبارسنجی شود.
 
-## Development Roadmap
+## 🚀 نقشه راه توسعه
 
-The planned implementation sequence is:
+- [ ] تکمیل و بازبینی مستندات پایه
+- [ ] آزمایش ارتباط Apps Script با Telegram، Sheets و Calendar
+- [ ] ساخت نمونه اولیه و بررسی میزبانی Mini App
+- [ ] نهایی‌سازی ساختار Google Sheets
+- [ ] پیاده‌سازی مدیریت دوره‌ها و ورود برنامه
+- [ ] توسعه ربات تلگرام و گزارش‌گیری روزانه
+- [ ] توسعه پنل مدیریت و نمودارهای پیشرفت
+- [ ] پیاده‌سازی یادآوری‌ها و همگام‌سازی Google Calendar
+- [ ] تولید و اعتبارسنجی خروجی Excel
+- [ ] تست کامل یک دوره ۱۵ روزه از ابتدا تا انتها
 
-- [ ] Complete project foundation and documentation review
-- [ ] Validate Apps Script, Telegram webhook, Sheets, and Calendar connectivity
-- [ ] Prove or replace the proposed Telegram Mini App hosting approach
-- [ ] Finalize and verify the database schema
-- [ ] Implement cycle, plan-import, and daily-tracking modules
-- [ ] Implement Telegram bot interactions and reminders
-- [ ] Build the management interface
-- [ ] Implement Calendar synchronization and Excel reporting
-- [ ] Test a complete 15-day cycle end to end
+برای جزئیات بیشتر به [نقشه راه توسعه](docs/DEVELOPMENT_PLAN.md) مراجعه کنید.
 
-See the [Development Plan](docs/DEVELOPMENT_PLAN.md) for phase details and acceptance criteria.
+## 🔒 امنیت و حریم خصوصی
 
-## Security & Privacy
+این مخزن عمومی برای نگهداری کد و مستندات پروژه است، نه اطلاعات شخصی سلامت.
 
-This repository is intended for project source code and documentation—not personal health records.
+- هرگز توکن ربات تلگرام، API Key، رمز عبور یا اطلاعات OAuth را Commit نکنید.
+- اطلاعات محرمانه اجرایی را در Script Properties یا محل امن مناسب نگهداری کنید.
+- شناسه خصوصی Google Sheets، شناسه کاربری تلگرام و گزارش‌های واقعی سلامت را منتشر نکنید.
+- اعتبارسنجی Telegram Mini App `initData` باید در سمت سرور انجام شود؛ به اطلاعات هویتی ارسالی از مرورگر اعتماد نکنید.
+- دسترسی ربات و پنل را به کاربر مجاز محدود کنید.
+- پیش از هر Push، فایل‌های تغییرکرده را از نظر وجود اطلاعات محرمانه بررسی کنید.
 
-- Never commit Telegram bot tokens, API keys, OAuth credentials, or other secrets.
-- Store runtime secrets in Google Apps Script Script Properties or an appropriate secret store.
-- Do not commit Google Sheets IDs, private user identifiers, or exported reports containing personal data.
-- Validate Telegram Mini App initData on the server; never trust client-supplied identity data.
-- Restrict bot and management access to the authorized user.
-- Review every file before pushing changes to this public repository.
+## 📍 وضعیت فعلی پروژه
 
-## Current Status
+<p align="center">
+  <img src="https://img.shields.io/badge/Documentation-Foundation%20Ready-16A34A?style=flat-square" alt="Documentation foundation">
+  <img src="https://img.shields.io/badge/Application-In%20Development%20Planning-F59E0B?style=flat-square" alt="Application planning">
+  <img src="https://img.shields.io/badge/End--to--End%20Tests-Pending-64748B?style=flat-square" alt="Tests pending">
+</p>
 
-The repository foundation is in place: project documentation and the planned directory structure are present. The implementation and external integration tests remain outstanding.
+در حال حاضر، تمرکز پروژه روی آماده‌سازی ساختار، مستندات و اعتبارسنجی تصمیم‌های فنی است. ماژول‌های اجرایی و تست یکپارچه هنوز باید توسعه داده شوند.
 
-For the authoritative list of completed changes, see the [Changelog](CHANGELOG.md).
+برای مشاهده آخرین تغییرات، [CHANGELOG](CHANGELOG.md) را ببینید.
 
 ---
 
 <p align="center">
-  <sub>Personal project · Single-user MVP · Built incrementally</sub>
+  <strong>💚 ساختن عادت‌های بهتر، با داده‌های بهتر و تصمیم‌های آگاهانه‌تر.</strong>
+  <br>
+  <sub>Health & Fitness OS · Personal Project · 15-Day Continuous Improvement Cycles</sub>
 </p>
+
+</div>
