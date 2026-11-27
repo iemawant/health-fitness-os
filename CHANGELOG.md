@@ -6,6 +6,10 @@ The format is based on Keep a Changelog.
 
 ## [Unreleased]
 
+### Added
+
+- Added a dedicated development journal at `development-log/` with append-oriented activity logging, task statuses, user-reported completion tracking, verification evidence, and session handoff rules.
+
 ### Planned
 
 - Finalize the database schema.
