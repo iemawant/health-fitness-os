@@ -338,13 +338,22 @@ Google Apps Script + Google Sheets + Telegram Bot API + Google Calendar؛ برا
 
 ---
 
-## 9. منابع مرجع مخزن
+## 9. دفترچه ثبت وقایع توسعه
+
+تاریخچه دقیق کارها در پوشه [`development-log/`](../development-log/README.md) نگهداری می‌شود. هر تسک، گزارش انجام کار توسط کاربر، نتیجه راستی‌آزمایی، تست، مانع و تصمیم فنی باید در [`LOG.md`](../development-log/LOG.md) ثبت شود. این دفترچه مکمل این سند است و جایگزین آن نیست.
+
+**قاعده مهم:** وقتی کاربر انجام کاری را گزارش کرد، آن را با وضعیت `USER_REPORTED_DONE` ثبت کن؛ تنها پس از مشاهده شواهد کافی، وضعیت را به `VERIFIED` ارتقا بده.
+
+---
+
+## 10. منابع مرجع مخزن
 
 - [معرفی پروژه](../docs/PROJECT_OVERVIEW.md)
 - [معماری سیستم](../docs/ARCHITECTURE.md)
 - [ساختار دیتابیس](../docs/DATABASE_SCHEMA.md)
 - [نقشه راه کلی](../docs/DEVELOPMENT_PLAN.md)
 - [تاریخچه تغییرات](../CHANGELOG.md)
+- [دفترچه ثبت وقایع توسعه](../development-log/LOG.md)
 - [README اصلی](../README.md)
 
 ---
