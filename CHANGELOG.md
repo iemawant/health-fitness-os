@@ -42,9 +42,12 @@ The format is based on Keep a Changelog.
   - ARCHITECTURE.md
   - DATABASE_SCHEMA.md
   - DEVELOPMENT_PLAN.md
+- Added the living development handoff at `development-plan/README.md`.
+- Linked the living development handoff from the main README.
 
 ### Notes
 
 - The initial database schema is provisional.
 - Telegram Mini App hosting through Google Apps Script requires technical validation.
 - No production credentials or personal health records should be stored in the public repository.
+- The living development handoff records verified progress, unresolved validation items, and the next recommended development step.
