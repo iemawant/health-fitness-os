@@ -27,6 +27,8 @@
   &nbsp; • &nbsp;
   <a href="docs/DEVELOPMENT_PLAN.md">🧭 نقشه راه توسعه</a>
   &nbsp; • &nbsp;
+  <a href="development-plan/README.md">🧠 دفترچه زنده توسعه</a>
+  &nbsp; • &nbsp;
   <a href="CHANGELOG.md">📝 تاریخچه تغییرات</a>
 </p>
 
@@ -148,11 +150,14 @@ health-fitness-os/
 │   ├── DATABASE_SCHEMA.md
 │   └── DEVELOPMENT_PLAN.md
 │
-├── apps-script/       # کدهای Google Apps Script
-├── webapp/            # رابط کاربری پنل و Mini App
-├── database/          # منابع و مستندات ساختار داده
-├── tests/             # سناریوها و تست‌های سیستم
-└── reports/           # قالب گزارش‌ها و نمونه‌های غیرحساس
+├── development-plan/
+│   └── README.md         # دفترچه زنده وضعیت و ادامه توسعه
+│
+├── apps-script/          # کدهای Google Apps Script
+├── webapp/               # رابط کاربری پنل و Mini App
+├── database/             # منابع و مستندات ساختار داده
+├── tests/                # سناریوها و تست‌های سیستم
+└── reports/              # قالب گزارش‌ها و نمونه‌های غیرحساس
 ```
 
 <div dir="rtl" align="right">
@@ -167,6 +172,7 @@ health-fitness-os/
 | [🏗 معماری سیستم](docs/ARCHITECTURE.md) | اجزا، ارتباطات، جریان داده و تصمیم‌های فنی |
 | [🗄 ساختار دیتابیس](docs/DATABASE_SCHEMA.md) | تب‌ها، ستون‌ها و مدل اولیه داده‌ها |
 | [🧭 برنامه توسعه](docs/DEVELOPMENT_PLAN.md) | فازهای پیاده‌سازی، اولویت‌ها و معیارهای تکمیل |
+| [🧠 دفترچه زنده توسعه](development-plan/README.md) | وضعیت واقعی، تصمیم‌ها، چک‌لیست و گام بعدی برای ادامه کار |
 | [📝 تاریخچه تغییرات](CHANGELOG.md) | ثبت تغییرات و پیشرفت‌های مهم پروژه |
 
 > ساختار دیتابیس مستندشده، طرح اولیه است و پیش از استفاده عملیاتی باید با Google Sheets واقعی تطبیق داده و اعتبارسنجی شود.
@@ -184,7 +190,7 @@ health-fitness-os/
 - [ ] تولید و اعتبارسنجی خروجی Excel
 - [ ] تست کامل یک دوره ۱۵ روزه از ابتدا تا انتها
 
-برای جزئیات بیشتر به [نقشه راه توسعه](docs/DEVELOPMENT_PLAN.md) مراجعه کنید.
+برای جزئیات بیشتر به [نقشه راه توسعه](docs/DEVELOPMENT_PLAN.md) و [دفترچه زنده توسعه](development-plan/README.md) مراجعه کنید.
 
 ## 🔒 امنیت و حریم خصوصی
 
