@@ -8,6 +8,8 @@ The format is based on Keep a Changelog.
 
 ### Added
 
+- Verified the uploaded Excel database template: all 10 worksheet names and column headers match `docs/DATABASE_SCHEMA.md`; workbook is header-only with no records, tables, validations, or formulas.
+
 - Added a dedicated development journal at `development-log/` with append-oriented activity logging, task statuses, user-reported completion tracking, verification evidence, and session handoff rules.
 
 ### Planned
