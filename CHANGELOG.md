@@ -1,1 +1,50 @@
+# Changelog
 
+All notable changes to Health & Fitness OS are documented in this file.
+
+The format is based on Keep a Changelog.
+
+## [Unreleased]
+
+### Planned
+
+- Finalize the database schema.
+- Validate Google Apps Script Web App compatibility with Telegram Mini App.
+- Implement Telegram webhook integration.
+- Implement core backend modules.
+- Implement plan import and validation.
+- Implement daily tracking.
+- Implement Excel reporting.
+- Implement reminder automation.
+- Implement Google Calendar synchronization.
+
+## [0.1.0] - 2026-11-27
+
+### Added
+
+- Created the GitHub repository.
+- Created the Google Drive project folder.
+- Created the Google Sheets database.
+- Initialized the Google Apps Script project.
+- Created the initial 10 database worksheets:
+  - Profile
+  - Cycles
+  - Meal_Plan
+  - Workout_Plan
+  - Daily_Logs
+  - Body_Metrics
+  - Reminder_Settings
+  - Reminder_Log
+  - Calendar_Sync_Log
+  - Plan_Import_Log
+- Added initial project documentation:
+  - PROJECT_OVERVIEW.md
+  - ARCHITECTURE.md
+  - DATABASE_SCHEMA.md
+  - DEVELOPMENT_PLAN.md
+
+### Notes
+
+- The initial database schema is provisional.
+- Telegram Mini App hosting through Google Apps Script requires technical validation.
+- No production credentials or personal health records should be stored in the public repository.
