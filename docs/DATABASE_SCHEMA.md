@@ -260,3 +260,16 @@ These additions should only be implemented when required by the actual applicati
 - Imported plans must pass validation before activation.
 - Historical cycle data must not be overwritten when creating a new cycle.
 - Sensitive personal health data must never be committed to GitHub.
+
+
+## 8. Workbook Inspection — 2026-11-27
+
+The uploaded `Health_Fitness_OS.xlsx` workbook was opened and inspected directly.
+
+- All 10 worksheet names match the worksheet names documented above.
+- Every column header and its order match the documented schema.
+- The workbook currently contains only the header row in each worksheet; there are no data records.
+- No Excel Tables, data validation rules, or formulas were found.
+- This confirms the uploaded workbook template only. It does not independently confirm that the live Google Sheets document is synchronized with this file.
+
+The schema remains provisional. Header alignment does not establish production readiness. Primary keys, uniqueness constraints, foreign-key validation, allowed status values, duplicate prevention, plan versioning, and detailed adherence logging still require design before implementation.
