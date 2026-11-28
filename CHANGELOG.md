@@ -57,3 +57,12 @@ The format is based on Keep a Changelog.
 - Telegram Mini App hosting through Google Apps Script requires technical validation.
 - No production credentials or personal health records should be stored in the public repository.
 - The living development handoff records verified progress, unresolved validation items, and the next recommended development step.
+
+## [Unreleased] — 2026-11-28
+
+### Validated
+- کاربر تأیید کرد پروژه Google Apps Script از مسیر Extensions در فایل Google Sheets پروژه باز می‌شود و کد مقداردهی اولیه ۱۰ شیت در آن وجود دارد.
+- کد فعلی به‌عنوان ابزار راه‌اندازی دیتابیس شناسایی شد؛ حفظ آن الزامی است و هنوز آزمون مستقل خواندن/نوشتن داده انجام نشده است.
+
+### Next
+- نهایی‌سازی قرارداد داده v1.0 پیش از توسعه منطق اجرایی و نسخه‌بندی کد Apps Script در GitHub.
