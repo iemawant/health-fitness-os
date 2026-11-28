@@ -251,7 +251,7 @@ Deferred:
 - [x] A guarded append-only, idempotent migration script is prepared at `apps-script/Migration.gs`; it validates all baseline headers before writing.
 - [x] User-reported execution of migration on the private backup spreadsheet returned success=true (2026-11-28).
 - [x] Verify post-migration CSV headers for all 10 worksheets; all match the contract and are header-only.
-- [ ] Re-run migration on the backup to verify idempotency.
+- [x] Re-run migration on the backup to verify idempotency; all 10 worksheets returned ALREADY_UP_TO_DATE with appended: []. (2026-11-28)
 - [ ] Perform controlled Apps Script read/write tests on the backup.
 - [ ] Only then consider migration of the live spreadsheet.
 
@@ -268,4 +268,9 @@ A guarded migration script has been prepared in `apps-script/Migration.gs`. It i
 
 **Post-migration structural verification (2026-11-28):** all 10 CSV exports from the backup were fetched from the repository and their headers matched the v1.0.0 contract. Each CSV contained only its header row and no data records. This verifies the exported schema, not live Apps Script read/write behavior.
 
-**Remaining before considering live migration:** re-run the migration on the backup and verify no duplicate columns are added; perform controlled read/write tests on the backup. The live spreadsheet must remain unchanged until these tests pass.
+**Remaining before considering live migration:** perform controlled read/write tests on the backup. The repeated migration test returned ALREADY_UP_TO_DATE for all 10 worksheets with no appended columns, confirming idempotency for the current schema. The live spreadsheet must remain unchanged until these tests pass.
+
+
+### Idempotency test result — 2026-11-28
+
+The user re-ran `migrateDatabaseV1OnBackup()` on `Health_Fitness_OS_BACKUP_2026-11-28`. The execution log reported `success: true`; all 10 worksheets returned `ALREADY_UP_TO_DATE` and `appended: []`. No duplicate columns were created. Controlled Apps Script read/write tests remain pending.
