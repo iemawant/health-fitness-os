@@ -1,7 +1,7 @@
 # Database Contract — Health & Fitness OS
 
-- **Contract version:** 1.0.0 (proposed baseline)
-- **Status:** Proposed; requires user approval before changing the live Google Sheet
+- **Contract version:** 1.0.0
+- **Status:** Approved by user on 2026-11-28; migration test on backup pending
 - **Storage:** Google Sheets, one spreadsheet, 10 existing worksheets
 - **Application timezone:** `Asia/Tehran`
 - **Operating model:** Single user; consecutive 15-day cycles
@@ -245,12 +245,21 @@ Deferred:
 
 ## 9. Approval checklist before live migration
 
-- [ ] User approves the proposed appended columns.
-- [ ] A backup copy of the live Google Spreadsheet is created.
-- [ ] The current live header row is compared with the documented baseline.
-- [ ] A migration script is reviewed; it must append only and be safe to rerun.
-- [ ] A test copy is migrated first.
-- [ ] Read/write tests pass on the test copy.
-- [ ] Only then is the live spreadsheet migrated.
+- [x] User approves the proposed appended columns (explicit approval received 2026-11-28).
+- [x] A backup copy was reported created by the user on 2026-11-28; the backup file is present in GitHub, but the private Drive copy remains the intended test target.
+- [ ] The backup spreadsheet header rows are compared with the documented baseline.
+- [x] A guarded append-only, idempotent migration script is prepared at `apps-script/Migration.gs`; it validates all baseline headers before writing.
+- [ ] Run migration on the private backup spreadsheet first.
+- [ ] Verify migration output and perform read/write tests on the test copy.
+- [ ] Only then consider migration of the live spreadsheet.
 
 **Current decision:** keep the existing `Code.gs` and all 10 sheets unchanged until this checklist is approved.
+
+
+## 10. Approval and migration execution status — 2026-11-28
+
+The user explicitly approved Database Contract v1.0.0 on 2026-11-28.
+
+A guarded migration script has been prepared in `apps-script/Migration.gs`. It is restricted to a spreadsheet whose name exactly matches `Health_Fitness_OS_BACKUP_2026-11-28`, checks all 10 baseline worksheet headers before any write, appends only missing approved headers, and can be rerun without duplicating columns.
+
+**Important:** the script has been committed to GitHub but has not yet been copied into or executed by the user's Apps Script project. No Google Spreadsheet has been modified by this migration yet. Test execution and output review remain pending.
