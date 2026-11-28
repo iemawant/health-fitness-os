@@ -262,7 +262,11 @@ These additions should only be implemented when required by the actual applicati
 - Sensitive personal health data must never be committed to GitHub.
 
 
-## 8. Workbook Inspection — 2026-11-27
+## 8. Contract reference
+
+The operational data rules, primary keys, logical uniqueness constraints, enumerations, cycle lifecycle, import/export rules, and migration policy are defined in [`DATABASE_CONTRACT.md`](DATABASE_CONTRACT.md). That contract is the normative specification; this file remains the worksheet/header reference.
+
+## 9. Workbook Inspection — 2026-11-27
 
 The uploaded `Health_Fitness_OS.xlsx` workbook was opened and inspected directly.
 
