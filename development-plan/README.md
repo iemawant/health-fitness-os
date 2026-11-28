@@ -416,3 +416,14 @@ Google Apps Script + Google Sheets + Telegram Bot API + Google Calendar؛ برا
 آخرین لاگ ارسالی کاربر مربوط به `setupHealthFitnessDatabase()` است، نه تابع Migration. فایل Excel جدید بررسی شد: ۱۰ شیت پایه حاضرند اما هیچ ستون افزوده‌شده‌ای از Migration v1 وجود ندارد. بنابراین مهاجرت هنوز اجرا/تأیید نشده است.
 
 **اقدام بعدی:** در Apps Script متصل به نسخه پشتیبان، تابع `migrateDatabaseV1OnBackup` را دقیقاً از dropdown انتخاب و اجرا کنید. خروجی صحیح باید JSON شامل `success: true` و `migration: HFO_DATABASE_MIGRATION_V1` باشد. تا آن زمان روی شیت اصلی هیچ تغییری ندهید.
+
+
+## وضعیت اجرایی به‌روز — 2026-11-28 (پس از اجرای موفق Migration)
+
+- کاربر گزارش اجرای موفق تابع `migrateDatabaseV1OnBackup()` را ارسال کرد.
+- Execution log شامل `success: true`، مقدار `migration: HFO_DATABASE_MIGRATION_V1` و `contractVersion: 1.0.0` است.
+- Spreadsheet هدف در لاگ: `Health_Fitness_OS_BACKUP_2026-11-28`.
+- بر اساس لاگ، ۱۸ ستون در ۷ شیت افزوده شد؛ `Profile`، `Cycles` و `Reminder_Settings` از قبل به‌روز بودند.
+- این نتیجه، اجرای موفق تابع را بر اساس گزارش و لاگ کاربر تأیید می‌کند؛ بررسی مستقل ساختار فایل XLSX پس از اجرا هنوز باقی است.
+- **گام بعدی دقیق:** از نسخه پشتیبان پس از Migration یک فایل XLSX تازه Export و در گفتگو بارگذاری شود. هدرهای ۱۰ شیت با قرارداد v1.0.0 تطبیق داده شوند. پس از آن آزمون اجرای مجدد Migration برای idempotency و سپس آزمون محدود خواندن/نوشتن انجام شود.
+- **محدودیت ایمنی:** تا پایان اعتبارسنجی نسخه پشتیبان، Spreadsheet اصلی و `Code.gs` بدون تغییر باقی بمانند؛ هنوز منطق عملیاتی `Database.gs` را روی داده اصلی فعال نکن.
