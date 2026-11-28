@@ -89,3 +89,10 @@ The format is based on Keep a Changelog.
 - The submitted execution log was from `setupHealthFitnessDatabase()`, not the migration function.
 - Inspected the newly attached backup workbook: all 10 baseline tabs exist, but no v1 appended columns are present.
 - Migration status remains blocked/pending; production spreadsheet must remain untouched.
+
+
+### Migration v1.0.0 — execution reported successful — 2026-11-28
+- User executed `migrateDatabaseV1OnBackup()` on `Health_Fitness_OS_BACKUP_2026-11-28`.
+- Execution log reports `success: true`, migration `HFO_DATABASE_MIGRATION_V1`, contract version `1.0.0`.
+- According to the log, 18 approved columns were appended across 7 worksheets; `Profile`, `Cycles`, and `Reminder_Settings` were already up to date.
+- Independent inspection of a fresh post-migration XLSX export remains pending.
