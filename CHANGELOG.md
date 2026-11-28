@@ -66,3 +66,8 @@ The format is based on Keep a Changelog.
 
 ### Next
 - نهایی‌سازی قرارداد داده v1.0 پیش از توسعه منطق اجرایی و نسخه‌بندی کد Apps Script در GitHub.
+
+
+### Added — 2026-11-28
+- Added `docs/DATABASE_CONTRACT.md` defining the proposed v1.0 data contract, identifiers, relationships, lifecycle states, validation, import/export, and safe migration rules.
+- Clarified that the existing Apps Script `Code.gs` initializer and live spreadsheet remain unchanged pending user approval and backup.
