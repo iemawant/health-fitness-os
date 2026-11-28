@@ -71,3 +71,9 @@ The format is based on Keep a Changelog.
 ### Added — 2026-11-28
 - Added `docs/DATABASE_CONTRACT.md` defining the proposed v1.0 data contract, identifiers, relationships, lifecycle states, validation, import/export, and safe migration rules.
 - Clarified that the existing Apps Script `Code.gs` initializer and live spreadsheet remain unchanged pending user approval and backup.
+
+
+### Progress — 2026-11-28
+- User reported creating a backup copy named `Health_Fitness_OS_BACKUP_2026-11-28` and an empty Apps Script file named `Database.gs`.
+- Verified that `database/Health_Fitness_OS_BACKUP_2026-11-28.xlsx` exists in the public GitHub repository (blob SHA: `b2efd95b2331c5c371a6253daaa8aefa311b9923`). Workbook contents have not yet been validated.
+- Migration remains blocked pending explicit approval of the proposed database contract and confirmation that the backup is safely stored outside the public repository.
