@@ -103,3 +103,9 @@ The format is based on Keep a Changelog.
 - Verified that all 10 header rows match the Database Contract v1.0.0, including the approved appended columns.
 - Confirmed all exports are header-only (zero data rows); no personal health records were present in these CSVs.
 - Backup Migration execution was reported successful by the user. Idempotency and controlled Apps Script read/write tests remain pending; live spreadsheet migration is not authorized by these results alone.
+
+
+### Idempotency verification — 2026-11-28
+- User re-ran `migrateDatabaseV1OnBackup()` on the private backup spreadsheet.
+- Execution log reported `success: true`; all 10 worksheets returned `ALREADY_UP_TO_DATE` with empty `appended` arrays.
+- Confirmed that the migration did not create duplicate columns. Controlled read/write testing remains the next validation step.
