@@ -77,3 +77,9 @@ The format is based on Keep a Changelog.
 - User reported creating a backup copy named `Health_Fitness_OS_BACKUP_2026-11-28` and an empty Apps Script file named `Database.gs`.
 - Verified that `database/Health_Fitness_OS_BACKUP_2026-11-28.xlsx` exists in the public GitHub repository (blob SHA: `b2efd95b2331c5c371a6253daaa8aefa311b9923`). Workbook contents have not yet been validated.
 - Migration remains blocked pending explicit approval of the proposed database contract and confirmation that the backup is safely stored outside the public repository.
+
+
+### Database Contract v1.0.0 — 2026-11-28
+- User explicitly approved the database contract.
+- Added `apps-script/Migration.gs`: guarded, append-only, idempotent schema migration restricted to the named backup spreadsheet.
+- Migration has not yet been executed in Google Apps Script; no spreadsheet has been modified by it.
