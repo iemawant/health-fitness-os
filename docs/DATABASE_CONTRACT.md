@@ -247,13 +247,15 @@ Deferred:
 
 - [x] User approves the proposed appended columns (explicit approval received 2026-11-28).
 - [x] A backup copy was reported created by the user on 2026-11-28; the backup file is present in GitHub, but the private Drive copy remains the intended test target.
-- [ ] The backup spreadsheet header rows are compared with the documented baseline.
+- [x] Post-migration headers from all 10 backup CSV exports were compared with the v1.0.0 contract (2026-11-28).
 - [x] A guarded append-only, idempotent migration script is prepared at `apps-script/Migration.gs`; it validates all baseline headers before writing.
-- [ ] Run migration on the private backup spreadsheet first.
-- [ ] Verify migration output and perform read/write tests on the test copy.
+- [x] User-reported execution of migration on the private backup spreadsheet returned success=true (2026-11-28).
+- [x] Verify post-migration CSV headers for all 10 worksheets; all match the contract and are header-only.
+- [ ] Re-run migration on the backup to verify idempotency.
+- [ ] Perform controlled Apps Script read/write tests on the backup.
 - [ ] Only then consider migration of the live spreadsheet.
 
-**Current decision:** keep the existing `Code.gs` and all 10 sheets unchanged until this checklist is approved.
+**Current decision:** do not migrate the live spreadsheet yet. Keep `Code.gs` unchanged until backup idempotency and read/write tests pass.
 
 
 ## 10. Approval and migration execution status — 2026-11-28
@@ -262,4 +264,8 @@ The user explicitly approved Database Contract v1.0.0 on 2026-11-28.
 
 A guarded migration script has been prepared in `apps-script/Migration.gs`. It is restricted to a spreadsheet whose name exactly matches `Health_Fitness_OS_BACKUP_2026-11-28`, checks all 10 baseline worksheet headers before any write, appends only missing approved headers, and can be rerun without duplicating columns.
 
-**Important:** the script has been committed to GitHub but has not yet been copied into or executed by the user's Apps Script project. No Google Spreadsheet has been modified by this migration yet. Test execution and output review remain pending.
+**Execution report:** the user subsequently reported running `migrateDatabaseV1OnBackup()` on the named backup. The submitted execution log showed `success: true`, migration `HFO_DATABASE_MIGRATION_V1`, and contract version `1.0.0`; it reported 18 appended columns across seven worksheets.
+
+**Post-migration structural verification (2026-11-28):** all 10 CSV exports from the backup were fetched from the repository and their headers matched the v1.0.0 contract. Each CSV contained only its header row and no data records. This verifies the exported schema, not live Apps Script read/write behavior.
+
+**Remaining before considering live migration:** re-run the migration on the backup and verify no duplicate columns are added; perform controlled read/write tests on the backup. The live spreadsheet must remain unchanged until these tests pass.
