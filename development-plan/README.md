@@ -409,3 +409,10 @@ Google Apps Script + Google Sheets + Telegram Bot API + Google Calendar؛ برا
 - هیچ Google Sheet توسط این اسکریپت تغییر نکرده است؛ کد هنوز باید در Apps Script متصل به نسخه پشتیبان قرار گیرد و آنجا اجرا شود.
 - **گام بعدی کاربر:** فایل پشتیبان خصوصی Google Sheets را باز کند، از Extensions > Apps Script پروژه متصل به همان کپی را باز کند، فایل `Migration.gs` بسازد/باز کند و محتوای فایل GitHub را در آن قرار دهد. سپس فقط `migrateDatabaseV1OnBackup` را اجرا و گزارش Execution log را ارسال کند.
 - تا تأیید نتیجه مهاجرت و آزمون خواندن/نوشتن روی کپی، شیت اصلی و `Code.gs` نباید تغییر کنند.
+
+
+## وضعیت اجرا — 2026-11-28
+
+آخرین لاگ ارسالی کاربر مربوط به `setupHealthFitnessDatabase()` است، نه تابع Migration. فایل Excel جدید بررسی شد: ۱۰ شیت پایه حاضرند اما هیچ ستون افزوده‌شده‌ای از Migration v1 وجود ندارد. بنابراین مهاجرت هنوز اجرا/تأیید نشده است.
+
+**اقدام بعدی:** در Apps Script متصل به نسخه پشتیبان، تابع `migrateDatabaseV1OnBackup` را دقیقاً از dropdown انتخاب و اجرا کنید. خروجی صحیح باید JSON شامل `success: true` و `migration: HFO_DATABASE_MIGRATION_V1` باشد. تا آن زمان روی شیت اصلی هیچ تغییری ندهید.
