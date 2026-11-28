@@ -83,3 +83,9 @@ The format is based on Keep a Changelog.
 - User explicitly approved the database contract.
 - Added `apps-script/Migration.gs`: guarded, append-only, idempotent schema migration restricted to the named backup spreadsheet.
 - Migration has not yet been executed in Google Apps Script; no spreadsheet has been modified by it.
+
+
+### 2026-11-28 — Migration test review
+- The submitted execution log was from `setupHealthFitnessDatabase()`, not the migration function.
+- Inspected the newly attached backup workbook: all 10 baseline tabs exist, but no v1 appended columns are present.
+- Migration status remains blocked/pending; production spreadsheet must remain untouched.
