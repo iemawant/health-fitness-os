@@ -58,7 +58,8 @@
 | DEV-20261128-001 | تأیید اتصال Apps Script و بررسی کد راه‌اندازی | User | USER_REPORTED_DONE | 2026-11-28 |
 | DEV-20261128-002 | تهیه پیش‌نویس قرارداد دیتابیس v1.0 | Assistant | VERIFIED | 2026-11-28 |
 | DEV-20261128-003 | تهیه نسخه پشتیبان و ایجاد Database.gs | User | USER_REPORTED_DONE | 2026-11-28 |
-| DEV-20261128-004 | تأیید قرارداد و آماده‌سازی Migration نسخه 1.0 | Assistant / User | IN_PROGRESS | 2026-11-28 |
+| DEV-20261128-004 | تأیید قرارداد و آماده‌سازی Migration نسخه 1.0 | Assistant / User | CODE_READY | 2026-11-28 |
+| DEV-20261128-005 | بررسی خروجی اجرا و فایل Excel پس از تلاش Migration | User / Assistant | BLOCKED | 2026-11-28 |
 
 ---
 
@@ -182,3 +183,16 @@
 - **ملاحظات امنیتی:** فایل پشتیبان خصوصی Google Drive هدف اجرای آزمایشی است. نسخه XLSX در مخزن عمومی GitHub نباید حاوی داده سلامت یا شناسه خصوصی باشد؛ بهتر است از مخزن عمومی خارج شود.
 - **موارد باز:** افزودن Migration.gs به Apps Script متصل به نسخه پشتیبان؛ اجرای تابع؛ بررسی Execution log و هدرهای پس از مهاجرت؛ آزمون read/write.
 - **گام بعدی:** کاربر فایل پشتیبان را در Google Sheets باز کند، از Extensions > Apps Script وارد پروژه متصل به همان کپی شود، وجود نام دقیق Spreadsheet را کنترل کند، کد `apps-script/Migration.gs` را در فایل `Migration.gs` قرار دهد و فقط تابع `migrateDatabaseV1OnBackup` را اجرا کند. خروجی اجرا را برای بررسی ارسال کند.
+
+
+## [DEV-20261128-005] بررسی خروجی اجرای اسکریپت و فایل Excel پس از تلاش Migration
+
+- **ثبت‌شده در:** 2026-11-28
+- **مسئول:** User / Assistant
+- **فاز:** فاز 1 — مهاجرت آزمایشی
+- **وضعیت:** BLOCKED — تابع اشتباه اجرا شده یا اجرای Migration تأیید نشده است
+- **شواهد اجرایی:** لاگ ارسالی کاربر عبارت `Health & Fitness OS database setup finished.` و نام تابع setup را نشان می‌دهد؛ این خروجی متعلق به تابع `setupHealthFitnessDatabase()` است، نه `migrateDatabaseV1OnBackup()`.
+- **بررسی فایل:** فایل پیوست `Health_Fitness_OS_BACKUP_2026-11-28 (1).xlsx` مستقیماً با openpyxl بررسی شد. هر ۱۰ شیت مورد انتظار وجود دارند، اما هدرها هنوز دقیقاً همان هدرهای پایه قرارداد هستند. هیچ‌یک از ستون‌های الحاقی Migration v1 در فایل مشاهده نشد. تمام شیت‌ها فقط یک ردیف هدر دارند و داده‌ای در ردیف‌های بعدی نیست.
+- **نتیجه:** مهاجرت در فایل پیوست قابل مشاهده نیست. پیام setup صرفاً تأیید می‌کند تابع راه‌اندازی اولیه دیتابیس اجرا شده؛ اثبات‌کننده اجرای Migration نیست. احتمالاً تابع `setupHealthFitnessDatabase` به‌جای `migrateDatabaseV1OnBackup` انتخاب شده است.
+- **اقدام اصلاحی:** در Apps Script متصل به نسخه پشتیبان، از dropdown توابع دقیقاً `migrateDatabaseV1OnBackup` را انتخاب و اجرا کنید. پس از اجرا، Execution log باید گزارش JSON با `success: true` و `migration: HFO_DATABASE_MIGRATION_V1` نشان دهد. اگر این تابع در فهرست نیست، ابتدا بررسی کنید کد Migration.gs کامل ذخیره شده و خطای syntax ندارد.
+- **محدودیت:** تا دریافت لاگ صحیح و فایل خروجی جدید، Migration را موفق تلقی نکنید و شیت اصلی را تغییر ندهید.
