@@ -1,1 +1,1 @@
-$(cat /tmp/plan_full.md)
+PLACEHOLDER
