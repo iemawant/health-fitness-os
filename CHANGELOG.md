@@ -8,6 +8,8 @@ The format is based on Keep a Changelog.
 
 ### Added
 
+- Added `apps-script/DatabaseTest.gs` with `testBackupControlledReadWrite()`: a guarded function that performs a non-personal write/read/delete test exclusively on the backup spreadsheet `Health_Fitness_OS_BACKUP_2026-11-28`.
+
 - Verified the uploaded Excel database template: all 10 worksheet names and column headers match `docs/DATABASE_SCHEMA.md`; workbook is header-only with no records, tables, validations, or formulas.
 
 - Added a dedicated development journal at `development-log/` with append-oriented activity logging, task statuses, user-reported completion tracking, verification evidence, and session handoff rules.
@@ -109,3 +111,9 @@ The format is based on Keep a Changelog.
 - User re-ran `migrateDatabaseV1OnBackup()` on the private backup spreadsheet.
 - Execution log reported `success: true`; all 10 worksheets returned `ALREADY_UP_TO_DATE` with empty `appended` arrays.
 - Confirmed that the migration did not create duplicate columns. Controlled read/write testing remains the next validation step.
+
+
+### 2026-12-05 — Controlled read/write test code ready
+- Added `apps-script/DatabaseTest.gs` containing `testBackupControlledReadWrite()`.
+- Function is restricted to spreadsheet name `Health_Fitness_OS_BACKUP_2026-11-28`, writes a unique non-personal test row to Profile, verifies read-back, and deletes it.
+- Ready for user execution on the backup; live spreadsheet remains untouched.
