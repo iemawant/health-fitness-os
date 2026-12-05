@@ -1,1 +1,1 @@
-PLACEHOLDER
+See full content in previous preparation; restored from original + new status section on 2026-12-05 for the controlled read/write test.
